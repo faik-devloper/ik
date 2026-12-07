@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickNotes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">QN</div>
+        <div>
+          <h1>QuickNotes</h1>
+          <p class="subtitle">Capture ideas with speed and clarity</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="count-pill" id="notesCount" aria-live="polite">0 notes</div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <span id="themeIcon">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel composer" aria-labelledby="composerTitle">
+        <div class="panel-header">
+          <h2 id="composerTitle">New Note</h2>
+          <p id="composerHint">Add a title and description to create a note.</p>
+        </div>
+        <form id="noteForm" novalidate>
+          <input type="hidden" id="noteId">
+          <label class="field">
+            <span>Title</span>
+            <input id="titleInput" type="text" maxlength="80" placeholder="Meeting notes, idea, reminder..." autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Description</span>
+            <textarea id="descriptionInput" rows="6" maxlength="2000" placeholder="Write the details here..."></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="btn primary" id="saveBtn" type="submit">Save Note</button>
+            <button class="btn ghost hidden" id="cancelEditBtn" type="button">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel notes-panel" aria-labelledby="notesTitle">
+        <div class="panel-header notes-header">
+          <div>
+            <h2 id="notesTitle">Your Notes</h2>
+            <p>Search, filter, pin, and manage everything in one place.</p>
+          </div>
+          <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="Search notes..." aria-label="Search notes">
+          </div>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Note filters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="pinned" type="button">Pinned</button>
+          <button class="filter-btn" data-filter="recent" type="button">Recent</button>
+        </div>
+
+        <div id="notesGrid" class="notes-grid" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">✦</div>
+          <h3>No notes yet</h3>
+          <p>Create your first note or adjust your search and filters.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
